@@ -59,7 +59,10 @@ new IntersectionObserver(([en])=>{story.classList.toggle('go',en.isIntersecting)
 const pic=document.querySelector('.pic');pic.onpointermove=e=>{const r=pic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pic.style.transform=`perspective(700px) rotateY(${x*24}deg) rotateX(${-y*24}deg)`};pic.onpointerleave=()=>pic.style.transform='';
 let boom=0;addEventListener('pointerdown',e=>{if(!e.target.closest('a,button,input,textarea,.card,dialog'))boom=1});
 let p=0;skip.onclick=()=>{clearInterval(t);intro.classList.add('done')};const t=setInterval(()=>{p+=2;num.textContent=p+'%';lb.style.width=p+'%';st.textContent=p<35?'Loading data…':p<75?'Training model…':p<100?'Testing results…':'Ready!';if(p>=100){clearInterval(t);intro.classList.add('done')}},22);
-f.onsubmit=e=>{e.preventDefault();window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(EMAIL)+`&su=${encodeURIComponent('Hello from '+n.value)}&body=${encodeURIComponent(m.value)}`,'_blank')};
+f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('.btn');btn.disabled=true;fst.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n.value,email:em.value,message:m.value,_subject:'Portfolio message from '+n.value})});
+const d=await r.json();if(!r.ok||String(d.success)!=='true')throw 0;f.reset();fst.textContent='✅ Message sent. Thank you!'}
+catch(x){fst.textContent='Message not sent. Please email '+EMAIL}btn.disabled=false};
 document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*18}deg) rotateX(${-y*18}deg)`};c.onpointerleave=()=>c.style.transform=''});
 const x=cv.getContext('2d'),N=700,T=Math.PI*2;
 const shapes=[
