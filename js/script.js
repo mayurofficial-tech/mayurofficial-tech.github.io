@@ -5,7 +5,7 @@ const row=el('div','row'),link=(t,u,c)=>{const x=el('a',c,t);x.href=u;x.target='
 if(p.l)link('Live demo',p.l,'btn');const b=el('button','btn','Code');b.dataset.i=i;row.append(b);link('GitHub',p.g,'btn alt');
 a.append(art,el('h3','',p.n),el('p','',p.t),row);document.querySelector('.grid').append(a)});
 SKILLS.forEach(([icon,name])=>{const d=el('div','glass'),x=el(icon.includes('/')?'img':'span','lg',icon.includes('/')?'':icon);if(icon.includes('/')){x.src=icon;x.alt=''}d.append(x,name);document.querySelector('.skills').append(d)});
-document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+EMAIL;a.querySelector('span:nth-child(2)').lastChild.textContent=EMAIL});
+document.querySelectorAll('[data-mail]').forEach(a=>{a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(EMAIL);a.querySelector('span:nth-child(2)').lastChild.textContent=EMAIL});
 
 const P=PROJECTS;
 const ids=['home','about','work','contact'];
@@ -59,7 +59,7 @@ new IntersectionObserver(([en])=>{story.classList.toggle('go',en.isIntersecting)
 const pic=document.querySelector('.pic');pic.onpointermove=e=>{const r=pic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pic.style.transform=`perspective(700px) rotateY(${x*24}deg) rotateX(${-y*24}deg)`};pic.onpointerleave=()=>pic.style.transform='';
 let boom=0;addEventListener('pointerdown',e=>{if(!e.target.closest('a,button,input,textarea,.card,dialog'))boom=1});
 let p=0;skip.onclick=()=>{clearInterval(t);intro.classList.add('done')};const t=setInterval(()=>{p+=2;num.textContent=p+'%';lb.style.width=p+'%';st.textContent=p<35?'Loading data…':p<75?'Training model…':p<100?'Testing results…':'Ready!';if(p>=100){clearInterval(t);intro.classList.add('done')}},22);
-f.onsubmit=e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Hello from '+n.value)}&body=${encodeURIComponent(m.value)}`};
+f.onsubmit=e=>{e.preventDefault();window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(EMAIL)+`&su=${encodeURIComponent('Hello from '+n.value)}&body=${encodeURIComponent(m.value)}`,'_blank')};
 document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*18}deg) rotateX(${-y*18}deg)`};c.onpointerleave=()=>c.style.transform=''});
 const x=cv.getContext('2d'),N=700,T=Math.PI*2;
 const shapes=[
