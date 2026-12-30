@@ -22,6 +22,37 @@ const SKILLS = [
 // tags for filter buttons: python ml dl sql bi data
 const PROJECTS = [
   {
+    n: "CIFAR-10 Image Classifier",
+    d: "Deep learning project that sorts colour images into 10 classes. Compares a CNN built from scratch, data augmentation and MobileNetV2 transfer learning. Best result in the README: 88.67% with fine-tuned MobileNetV2.",
+    t: "Python, Deep learning, CNN, TensorFlow, Keras, Streamlit",
+    tags: "python ml dl",
+    image: "assets/projects/cifar10.jpg",
+    icon: "\ud83e\udde0",
+    l: "https://cifar10-image-classifier-by-mm.streamlit.app/",
+    g: "https://github.com/mayurofficial-tech/CIFAR-10-Image-Classifier-",
+    v: "https://youtu.be/arPJvPL5wTs",
+    c: String.raw`base_model = keras.applications.MobileNetV2(
+    input_shape= (96,96,3),
+    include_top = False,
+    weights="imagenet"
+)
+
+base_model.trainable=False
+print("total layers: ",len(base_model.layers))
+# Build feature extraction model
+
+inputs = keras.Input(shape=(96,96,3))
+
+x = base_model(inputs,training=False)
+
+x=keras.layers.GlobalAveragePooling2D()(x)
+
+x= keras.layers.Dense(
+    128,
+    activation="relu"
+)(x)`
+  },
+  {
     n: "Risk Alert Classifier",
     d: "Predicts whether a banking customer is low or high risk, with a focus on missing as few high-risk cases as possible. Built as an educational project with a Streamlit app.",
     t: "Python, scikit-learn, imbalanced-learn, Streamlit",
