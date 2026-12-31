@@ -1,6 +1,16 @@
 // EDIT THIS FILE to change email, roles, skills and projects.
 const EMAIL = "makwana.mayur.official@gmail.com";
-const ROLES = ["AI/ML student", "data science student", "Python programmer"];
+const ROLES = [
+  "building deep learning models",
+  "deploying apps with Streamlit",
+  "analyzing data",
+  "training machine learning models",
+  "creating Power BI dashboards",
+  "writing SQL queries",
+  "cleaning and preparing data",
+  "building image classification apps",
+  "turning ML ideas into web apps"
+];
 
 // [icon (emoji or image path), name]
 const SKILLS = [
