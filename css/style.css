@@ -149,3 +149,9 @@ to{transform:rotateX(65deg) rotateY(15deg) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .cvp{display:block;width:100%;margin-top:12px;border-radius:8px}
+
+/* smoothness fixes */
+html:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain}
+@media(hover:none){#glow{display:none}.blob{animation:none}.btn:hover{transform:none;box-shadow:none}.cc:hover,.facts>div:hover{translate:none}}
+@media(max-width:600px){.glass{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.blob{filter:blur(60px)}#mode{padding:8px 12px;font-size:13px}.foot{margin-bottom:90px}}
